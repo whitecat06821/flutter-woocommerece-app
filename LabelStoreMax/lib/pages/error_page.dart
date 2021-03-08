@@ -50,7 +50,7 @@ class _ErrorPageState extends State<ErrorPage> {
                   textAlign: TextAlign.center,
                 ),
               ),
-              wsLinkButton(context,
+              LinkButton(
                   title: trans(context, "Back"),
                   action: () => Navigator.pop(context)),
             ],
