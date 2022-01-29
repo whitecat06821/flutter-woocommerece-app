@@ -18,6 +18,7 @@ class ProductLoaderController extends WooSignalApiLoaderController<Product> {
   Future<void> loadProducts({
     @required bool Function(bool hasProducts) hasResults,
     @required void Function() didFinish,
+    List<int> productIds = const []
   }) async {
     await load(
         hasResults: hasResults,
@@ -25,6 +26,7 @@ class ProductLoaderController extends WooSignalApiLoaderController<Product> {
         apiQuery: (api) => api.getProducts(
               perPage: 50,
               page: page,
+              include: productIds,
               status: "publish",
               stockStatus: "instock",
             ));
